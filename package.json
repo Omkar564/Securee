@@ -1,0 +1,21 @@
+{
+  "name": "secure-banking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Secure Banking Fund Transfer & Transaction Reconciliation System",
+  "scripts": {
+    "postinstall": "cd server && npm install && cd ../web && npm install",
+    "install:all": "cd server && npm install && cd ../web && npm install",
+    "setup": "cd server && npm run migrate && npm run seed",
+    "dev": "concurrently -n api,web -c blue,green \"cd server && npm run dev\" \"cd web && npm run dev\"",
+    "dev:server": "cd server && npm run dev",
+    "dev:web": "cd web && npm run dev",
+    "start": "cd server && npm start",
+    "test": "cd server && npm test",
+    "reset": "cd server && npm run reset",
+    "build": "cd server && npm run build && cd ../web && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
