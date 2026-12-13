@@ -13,7 +13,9 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<UserProfile | null>(api.getCurrentUser());
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(
+    Boolean(localStorage.getItem('accessToken') && !api.getCurrentUser())
+  );
 
   useEffect(() => {
     async function verifyAuth() {
