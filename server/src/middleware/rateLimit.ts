@@ -1,14 +1,15 @@
 import rateLimit from 'express-rate-limit';
 import { config } from '../config';
 
-const isDev = config.nodeEnv !== 'production';
+const isRelaxed = config.nodeEnv !== 'production' || config.demoMode;
 
 /**
  * General rate limiter
  */
 export const rateLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: isDev ? 10000 : 100,
+  max: isRelaxed ? 10000 : 1000,
+  skip: (req) => req.path === '/health' || req.path === '/events',
   standardHeaders: true,
   legacyHeaders: false,
   message: {
@@ -24,7 +25,7 @@ export const rateLimiter = rateLimit({
  */
 export const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: isDev ? 1000 : 10,
+  max: isRelaxed ? 1000 : 60,
   standardHeaders: true,
   legacyHeaders: false,
   message: {
@@ -40,7 +41,7 @@ export const authLimiter = rateLimit({
  */
 export const transferLimiter = rateLimit({
   windowMs: 1 * 60 * 1000, // 1 minute
-  max: isDev ? 5000 : 30,
+  max: isRelaxed ? 5000 : 300,
   standardHeaders: true,
   legacyHeaders: false,
   message: {

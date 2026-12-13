@@ -35,6 +35,7 @@ import { errorHandler } from './middleware/error';
 import { rateLimiter } from './middleware/rateLimit';
 
 const app = express();
+app.set('trust proxy', 1);
 
 // ── Global middleware ──
 app.use(helmet({ contentSecurityPolicy: false }));
