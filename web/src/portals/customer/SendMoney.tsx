@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../api/client';
 import { useToast } from '../../context/ToastContext';
 import { formatPaise, rupeesToPaise } from '../../lib/money';
+import { generateUuid } from '../../lib/utils';
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/Card';
 import { Badge } from '../../components/Badge';
 import { Button } from '../../components/Button';
@@ -32,7 +33,7 @@ export const CustomerSendMoney: React.FC = () => {
   const [externalIfsc, setExternalIfsc] = useState('HDFC0001234');
   const [recipientLabel, setRecipientLabel] = useState('');
   const [amountRupees, setAmountRupees] = useState('1000');
-  const [idempotencyKey, setIdempotencyKey] = useState<string>(() => crypto.randomUUID());
+  const [idempotencyKey, setIdempotencyKey] = useState<string>(() => generateUuid());
   const [otp, setOtp] = useState('');
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -457,7 +458,7 @@ export const CustomerSendMoney: React.FC = () => {
                     </span>
                     <button
                       type="button"
-                      onClick={() => setIdempotencyKey(crypto.randomUUID())}
+                      onClick={() => setIdempotencyKey(generateUuid())}
                       className="text-[11px] text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1"
                     >
                       <RotateCcw className="w-3 h-3" /> New Key
